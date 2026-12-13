@@ -1,1 +1,6 @@
-# SQL
+# SQL :
+To manage and analyze time-series data from distributed microcontroller sensor nodes, I designed and implemented a relational database solution in SQL for an IoT Telemetry and Anomaly Monitoring system. I structured the database into Third Normal Form (3NF) across four core tables—zones, sensor_nodes, telemetry_readings, and anomaly_alerts—enforcing referential integrity through primary keys, cascading foreign keys, and CHECK constraints to validate sensor types and operating voltage ranges.
+
+To extract operational insights from raw telemetry logs, I wrote analytical queries combining multi-table INNER and LEFT JOIN operations with Common Table Expressions (CTEs) and aggregations (GROUP BY and HAVING). Using window functions such as LAG(), RANK(), and rolling AVG() OVER frames partitioned by sensor node, I calculated sequential reading deltas, two-point moving averages, and peak temperature deviations against zone targets. I also encapsulated recurring node-health and battery-monitoring metrics inside a reusable SQL VIEW to simplify downstream reporting.
+
+For performance and reliability, I created composite indexes on (node_id, recorded_at) to accelerate time-series filtering and join execution, and wrapped batch schema creation and data ingestion inside explicit BEGIN TRANSACTION and COMMIT blocks to maintain ACID compliance. Building this solution strengthened my ability to model structured engineering data, optimize query execution, and perform complex trend and anomaly analysis directly within SQL.
